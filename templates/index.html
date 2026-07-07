@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickChat | Real-time Messaging</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <h1>QuickChat</h1>
+        <p style="margin-bottom: 2rem; color: #666;">Connect instantly with private chat rooms.</p>
+        
+        {% if error %}
+        <div class="error-msg">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" name="username" placeholder="e.g. Alex" value="{{ name or '' }}" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="room_code">Room Code (to join)</label>
+                <input type="text" id="room_code" name="room_code" placeholder="e.g. AB12CD" value="{{ code or '' }}">
+            </div>
+
+            <div class="buttons">
+                <button type="submit" name="join" value="true" class="btn-secondary">Join Room</button>
+                <button type="submit" name="create" value="true" class="btn-primary">Create New Room</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Room: {{ room }} | QuickChat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="chat-container" id="chat-container" data-username="{{ username }}" data-room="{{ room }}">
+        <div class="chat-header">
+            <div>
+                <h2>Room: <span class="room-id">{{ room }}</span></h2>
+                <p style="font-size: 0.75rem; opacity: 0.9;">Logged in as: <strong>{{ username }}</strong></p>
+            </div>
+            <a href="/" class="leave-btn">Leave Room</a>
+        </div>
+
+        <div id="chat-window">
+            <!-- Messages will appear here -->
+            <div class="status-msg">Welcome to the room! Share the code <b>{{ room }}</b> with others to chat.</div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+            <button id="send-btn" class="btn-primary" style="flex: 0 0 80px;">Send</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
